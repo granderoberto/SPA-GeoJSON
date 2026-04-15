@@ -78,6 +78,9 @@ function NilChoroplethPage() {
       setSelectionError('');
       selectedNilDocIdRef.current = String(nilDocId);
 
+      // Pulisce subito i marker del NIL precedente per evitare fitBounds su dati stale.
+      setFontanelleFeatures([]);
+
       const response = await getFontanelleInNilByDocId(nilDocId);
 
       if (selectedNilDocIdRef.current !== String(nilDocId)) {
